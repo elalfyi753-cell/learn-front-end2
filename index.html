@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The UI Design Notebook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Inter:wght@400;500;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6ec;--card:#fffdf8;--ink:#2a2622;--mute:#6b6258;--line:#e6dccb;--pri:#e0623a;--pri-t:#fbe3d9;--sage:#5f8f6b;--sky:#dfeaf5;--sun:#f6d36b;--sh:rgba(80,55,30,.14);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a17;--card:#27231f;--ink:#f3ece1;--mute:#b3a898;--line:#3b342c;--pri:#f0825c;--pri-t:#43271c;--sage:#8fc29a;--sky:#27323d;--sun:#c9a640;--sh:rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1a17;--card:#27231f;--ink:#f3ece1;--mute:#b3a898;--line:#3b342c;--pri:#f0825c;--pri-t:#43271c;--sage:#8fc29a;--sky:#27323d;--sun:#c9a640;--sh:rgba(0,0,0,.4);color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Inter,system-ui,sans-serif;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;letter-spacing:-.02em;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+nav .wrap{display:flex;gap:20px;align-items:center;height:56px;overflow-x:auto}
+nav a{color:var(--mute);text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap;padding:8px 2px}
+nav a:hover{color:var(--pri)}
+nav b{font-family:Fraunces,serif;font-size:19px;margin-right:auto;white-space:nowrap}
+.pill{font-size:14px;background:var(--pri-t);color:var(--pri);padding:4px 12px;border-radius:99px;font-weight:700;white-space:nowrap}
+.hero{padding:72px 0 40px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(40px,7vw,68px);font-weight:800}
+.hero h1 span{background:linear-gradient(transparent 62%,var(--sun) 62% 92%,transparent 92%);padding:0 4px}
+.note{font-family:Caveat,cursive;font-size:25px;color:var(--pri);transform:rotate(-2deg);display:inline-block}
+.hero p{max-width:46ch;color:var(--mute);font-size:19px}
+.btn{display:inline-block;background:var(--pri);color:#fff;border:0;font:700 16px Inter,sans-serif;height:48px;padding:0 32px;border-radius:12px;cursor:pointer;text-decoration:none;line-height:48px;box-shadow:0 8px 18px -6px var(--pri);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 22px -6px var(--pri)}
+.btn:active{transform:translateY(1px);box-shadow:0 3px 8px -4px var(--pri)}
+.btn.line{background:transparent;color:var(--pri);box-shadow:none;border:2px solid var(--pri);line-height:44px;margin-left:8px}
+.sketch{background:var(--card);border:2px solid var(--ink);border-radius:18px 24px 16px 26px;padding:22px;transform:rotate(2deg);box-shadow:8px 8px 0 var(--sun)}
+.sketch .row{height:12px;border-radius:6px;background:var(--line);margin:10px 0}
+.sketch .b{height:34px;width:120px;border-radius:10px;background:var(--pri);margin-top:18px;animation:wob 3s ease-in-out infinite}
+@keyframes wob{50%{transform:translateX(10px) rotate(-2deg)}}
+section{padding:56px 0}
+.eyebrow{font-family:Caveat,cursive;font-size:24px;color:var(--sage)}
+h2{font-size:clamp(30px,5vw,44px);margin:2px 0 8px}
+.lead{color:var(--mute);max-width:60ch;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+.lesson{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 10px 26px -14px var(--sh);transition:transform .2s,box-shadow .2s;position:relative}
+.lesson:nth-child(odd){transform:rotate(-.5deg)}.lesson:nth-child(even){transform:rotate(.5deg)}
+.lesson:hover{transform:translateY(-4px) rotate(0);box-shadow:0 18px 34px -14px var(--sh)}
+.lesson .n{font-family:Caveat,cursive;font-size:22px;color:var(--pri)}
+.lesson h3{font-size:23px;margin:2px 0 8px}
+.lesson p{margin:0 0 10px;font-size:16px;color:var(--mute)}
+.lesson ul{margin:0 0 14px;padding-left:20px;font-size:15.5px}
+.lesson li{margin:4px 0}
+.lesson.done{background:var(--sky)}
+.chk{display:flex;gap:10px;align-items:center;font-weight:700;font-size:15px;cursor:pointer;min-height:44px}
+.chk input{width:24px;height:24px;accent-color:var(--sage)}
+.lab{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 14px 34px -18px var(--sh)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tabs button{font:500 15px Inter;background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:99px;padding:0 18px;height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pane{display:none;grid-template-columns:260px 1fr;gap:32px}
+.pane.on{display:grid}
+.ctl label{display:block;font-size:14px;font-weight:700;margin:14px 0 2px;color:var(--mute)}
+.ctl output{float:right;color:var(--pri)}
+input[type=range]{width:100%;accent-color:var(--pri);height:30px}
+.stage{background:var(--bg);border:1.5px dashed var(--line);border-radius:16px;padding:28px;min-height:260px;overflow-x:auto}
+.say{font-family:Caveat,cursive;font-size:22px;color:var(--sage);margin-top:16px}
+.sw{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.sw button{width:54px;height:54px;border-radius:12px;border:1px solid var(--line);cursor:pointer;font:600 10px Inter;color:#0008}
+.tog{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:15px;min-height:44px}
+.demo-btn{border:0;color:#fff;font:700 16px Inter;padding:0 32px;cursor:pointer;margin:6px}
+.q{margin:0 0 22px}.q h3{font-size:21px;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--line);color:var(--ink);font:500 16px Inter;padding:12px 16px;border-radius:12px;margin:8px 0;cursor:pointer;min-height:44px}
+.opt:hover{border-color:var(--pri)}
+.opt.ok{background:var(--sage);color:#fff;border-color:var(--sage)}
+.opt.no{background:var(--pri-t);border-color:var(--pri);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.why{font-size:15px;color:var(--mute);display:none;margin:6px 2px}
+footer{padding:48px 0 70px;color:var(--mute);font-size:15px;text-align:center}
+.toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,90px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:600;transition:transform .3s;z-index:9}
+.toast.show{transform:translate(-50%,0)}
+@media (max-width:760px){.hero,.pane.on{grid-template-columns:1fr}.hero{padding-top:40px}.sketch{display:none}.wrap{padding:0 18px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>✎ The UI Notebook</b><a href="#lessons">Lessons</a><a href="#labs">Labs</a><a href="#quiz">Quiz</a><span class="pill" id="prog">0 / 10 learned</span></div></nav>
+
+<main class="wrap">
+<div class="hero">
+<div>
+<span class="note">notes from a book, scribbled for you →</span>
+<h1>Make interfaces people <span>don’t notice.</span></h1>
+<p>That’s the odd goal at the heart of Michael Filipiuk’s <i>UI Design Principles</i>: good design is like good salt in a soup. Here are its big ideas, boiled down, with toys to play with.</p>
+<a class="btn" href="#lessons">Start learning</a><a class="btn line" href="#labs">Jump to the labs</a>
+</div>
+<div class="sketch" aria-hidden="true"><div class="row" style="width:70%;height:20px;background:var(--ink)"></div><div class="row"></div><div class="row" style="width:85%"></div><div class="b"></div></div>
+</div>
+
+<section id="lessons">
+<span class="eyebrow">chapter by chapter</span>
+<h2>Ten ideas worth keeping</h2>
+<p class="lead">Tick each one when it clicks. Your progress is saved in this browser.</p>
+<div class="grid" id="lg"></div>
+<div class="lab" style="margin-top:28px"><h3>Make me a study plan</h3><p class="lead" style="margin:6px 0 14px">The server builds it as a background job, and this page checks in until it’s done.</p><label>Minutes a day <input id="plmin" type="number" value="30" min="10" max="240" step="5" style="width:80px;font:inherit;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></label> <button class="btn" id="mkplan" style="margin-left:10px">Build my plan</button><p id="planout" style="margin-top:14px"></p></div>
+</section>
+
+<section id="labs">
+<span class="eyebrow">learn by fiddling</span>
+<h2>The playground</h2>
+<p class="lead">Every slider below is a rule from the book. Break it on purpose, then fix it.</p>
+<div class="lab">
+<div class="tabs" role="tablist" id="tabs"></div>
+
+<div class="pane on" id="p0"><div class="ctl">
+<label>Font size <output id="o1">16</output></label><input type="range" id="fs" min="12" max="40" value="16">
+<label>Line height ratio <output id="o2">1.6</output></label><input type="range" id="lh" min="1" max="2" step=".05" value="1.6">
+<label>Line length (characters) <output id="o3">55</output></label><input type="range" id="ll" min="20" max="110" value="55">
+</div><div><div class="stage"><p id="tx" style="margin:0">Good typography is mostly about getting out of the way. Body text wants a roomy line height, while big headlines want it tighter. Keep lines short enough that your eyes never get lost on the trip back to the left edge.</p></div>
+<div class="say" id="s0"></div></div></div>
+
+<div class="pane" id="p1"><div class="ctl">
+<label>Primary hue <output id="o4">212</output></label><input type="range" id="hu" min="0" max="360" value="212">
+<label>Saturation <output id="o5">90</output></label><input type="range" id="sa" min="20" max="100" value="90">
+<p style="font-size:14px;color:var(--mute)">Click any swatch to copy its hex code.</p></div>
+<div><div class="stage"><b>Tints</b> (lighter) <div class="sw" id="tn"></div><b>Primary</b> <div class="sw" id="pm"></div><b>Shades</b> (darker) <div class="sw" id="sd"></div><b>Greys, tinted by your hue</b><div class="sw" id="gy"></div></div>
+<div class="say">Build the palette once. Never wonder “which blue?” again.</div></div></div>
+
+<div class="pane" id="p2"><div class="ctl">
+<label>Y offset <output id="o6">20</output></label><input type="range" id="sy" min="0" max="60" value="20">
+<label>Blur <output id="o7">40</output></label><input type="range" id="sb" min="0" max="100" value="40">
+<label>Opacity <output id="o8">12</output></label><input type="range" id="so" min="0" max="50" value="12">
+<label class="tog"><input type="checkbox" id="sc" style="width:22px;height:22px"> Colourful shadow</label></div>
+<div><div class="stage" style="display:grid;place-items:center;background:#f4f1ec"><div id="shb" style="background:#fff;border-radius:20px;padding:30px 40px;text-align:center;color:#222"><b style="font-family:Fraunces,serif;font-size:22px">Monstera plant</b><br><span style="color:#777">$14.99 · tap to buy</span></div></div>
+<div class="say" id="s2"></div></div></div>
+
+<div class="pane" id="p3"><div class="ctl">
+<label>Height <output id="o9">48</output></label><input type="range" id="bh" min="28" max="72" value="48">
+<label>Corner radius <output id="o10">12</output></label><input type="range" id="br" min="0" max="36" value="12"></div>
+<div><div class="stage" style="text-align:center"><button class="demo-btn" style="background:var(--pri)" id="b1">Hover me</button><button class="demo-btn" id="b3" style="background:var(--mute);opacity:.5;cursor:not-allowed" disabled>Disabled</button><br><button class="demo-btn" style="background:transparent;color:var(--pri);border:2px solid var(--pri)" id="b2">Secondary</button><div style="margin-top:16px;color:var(--mute)">Text under a button warns about big actions: “You won’t be charged yet.”</div></div>
+<div class="say" id="s3"></div></div></div>
+</div>
+</section>
+
+<section id="quiz">
+<span class="eyebrow">no pressure</span>
+<h2>Did it stick?</h2>
+<p class="lead" id="score">Five quick questions.</p>
+<div id="qs"></div>
+</section>
+</main>
+<footer><div class="wrap">Made from <i>UI Design Principles</i> by Michael Filipiuk. Notes are paraphrased, so buy the book for the full story.<br>Hand-built, a bit wobbly on purpose. ✎</div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const L=[
+["p.12","The Basics","Hierarchy decides what people read first.",["Bigger, bolder and higher means more important","Close things feel related; boxes group them","If everything stands out, nothing does"]],
+["p.32","Grids & layout","Grids make layouts tidy and responsive.",["12 columns divide evenly; avoid 5, 7, 11","Space with multiples of 8 (or 4 on mobile)","Fixed grids for forms; fluid for the rest"]],
+["p.52","Typography","Pick one simple, readable typeface and stick to it.",["Body text at 16pt or more","Line height about 1.6 for body, less for headlines","Skip a weight when pairing; avoid light for small text"]],
+["p.77","Color","Colour carries emotion, so choose it on purpose.",["Start in black and white, add colour later","Build tints, shades and greys from one primary","Check contrast; roughly 4.5% of people are colour blind"]],
+["p.106","Gradients","Gradients add depth and character.",["Neighbouring hues blend smoothly","Harsh jumps leave a muddy grey middle","Too many vibrant ones cause overload"]],
+["p.113","Shadows","Shadows say how far something floats.",["Soft: high blur, 5–10% opacity","Never pure black; tint with a dark grey","Reserve them for things you can click"]],
+["p.120","Buttons","The more important the action, the louder the button.",["Filled for primary, outline for secondary","40–60pt tall, 44pt minimum tap area","Name the exact result: “Complete purchase”"]],
+["p.135","Forms","Every extra field costs you finished forms.",["Cut fields; single column","Label optional fields, not required ones","Give live feedback and design every state"]],
+["p.219","White space","Empty space is what makes the rest readable.",["Start with too much, then trim","Text should never touch the screen edge","Don’t fill gaps just because they look empty"]],
+["p.234","Personality & words","Design for the audience, not for your taste.",["Playful: round, saturated, chatty","Formal: muted, sharp, serif, polite","Say “that’s”, not “that is”; never use lorem ipsum"]]];
+let done=[];try{done=JSON.parse(localStorage.getItem("uin")||"[]")}catch(e){}
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem("uin",JSON.stringify(done))}catch(e){}$("prog").textContent=done.length+" / 10 learned"}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),1800)}
+$("lg").innerHTML=L.map((l,i)=>`<article class="lesson ${done.includes(i)?"done":""}" id="l${i}"><span class="n">${l[0]}</span><h3>${l[1]}</h3><p>${l[2]}</p><ul>${l[3].map(x=>"<li>"+x+"</li>").join("")}</ul><label class="chk"><input type="checkbox" data-i="${i}" ${done.includes(i)?"checked":""}> Got it</label></article>`).join("");
+$("lg").addEventListener("change",e=>{const i=+e.target.dataset.i;done=e.target.checked?[...new Set([...done,i])]:done.filter(x=>x!==i);$("l"+i).classList.toggle("done",e.target.checked);save();sync(i,e.target.checked);if(e.target.checked)toast(done.length==10?"All ten! You’re dangerous now.":["Nice one.","Onwards!","That’s the spirit."][i%3])});
+save();
+// tabs
+["Type","Colour","Shadows","Buttons"].forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.setAttribute("role","tab");b.setAttribute("aria-selected",i==0);b.onclick=()=>{document.querySelectorAll(".pane").forEach((p,j)=>p.classList.toggle("on",i==j));[...$("tabs").children].forEach((c,j)=>c.setAttribute("aria-selected",i==j))};$("tabs").appendChild(b)});
+const v=(id,o)=>{$(id).oninput=()=>{$(o).textContent=$(id).value;upd()}};
+[["fs","o1"],["lh","o2"],["ll","o3"],["hu","o4"],["sa","o5"],["sy","o6"],["sb","o7"],["so","o8"],["bh","o9"],["br","o10"]].forEach(a=>v(...a));
+$("sc").onchange=upd;
+const hsl=(h,s,l)=>{s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return"#"+[f(0),f(8),f(4)].map(x=>Math.round(x*255).toString(16).padStart(2,"0")).join("")};
+function sw(id,h,s,ls){$(id).innerHTML=ls.map(l=>{const c=hsl(h,s,l);return`<button style="background:${c}" data-c="${c}" title="${c}">${c.slice(1)}</button>`}).join("")}
+function upd(){
+const fs=+$("fs").value,lh=+$("lh").value,ll=+$("ll").value;
+Object.assign($("tx").style,{fontSize:fs+"px",lineHeight:lh,maxWidth:ll+"ch"});
+$("s0").textContent=ll>75?"Too long: eyes get lost jumping back.":ll<35?"A bit choppy. Try around 50–60.":lh<1.35&&fs<24?"Cramped for body text. Try 1.6.":lh>1.3&&fs>=32?"Big text wants tighter lines. Try 1.1–1.3.":fs<16?"Under 16 is hard to read.":"Comfortable. Someone’s thinking of the reader.";
+const h=+$("hu").value,s=+$("sa").value;
+sw("tn",h,s,[95,85,75,65]);sw("pm",h,s,[56]);sw("sd",h,s,[45,35,25,15]);sw("gy",h,20,[10,25,40,55,70,85,95]);
+const y=$("sy").value,b=$("sb").value,o=$("so").value/100,c=$("sc").checked;
+$("shb").style.boxShadow=`0 ${y}px ${b}px ${c?"rgba(224,98,58,"+o*2+")":"rgba(61,75,92,"+o+")"}`;
+$("s2").textContent=o>.3?"Heavy. Soft shadows sit around 5–10%.":b<10?"Too crisp. Add blur.":"Soft and believable.";
+const bh=$("bh").value,br=$("br").value;
+["b1","b2","b3"].forEach(i=>{$(i).style.height=bh+"px";$(i).style.borderRadius=br+"px"});
+$("s3").textContent=bh<40?"Fingers will miss. Aim for 40–60.":br<4?"Sharp feels formal.":br>24?"Very friendly, very round.":"Friendly and tappable.";
+}
+document.addEventListener("click",e=>{const c=e.target.closest("[data-c]");if(c){try{navigator.clipboard.writeText(c.dataset.c)}catch(x){}toast("Copied #"+c.dataset.c.slice(1))}});
+upd();
+// quiz
+const Q=[["How many columns is the safest default grid?",["8","12","5","7"],1,"12 divides into 2, 3, 4 and 6, which keeps layouts flexible."],
+["Best line height for body text?",["About 1.0","About 1.6","About 2.5","Doesn’t matter"],1,"Body text likes roomy lines; headlines go tighter."],
+["Which shadow is the better default?",["Black, 25%, small blur","Soft, 5–10%, large blur","White glow","Inner shadow"],1,"Soft shadows are easier on the eye, and tinted beats pure black."],
+["Which button label is clearest at checkout?",["Continue","Next","Complete purchase","OK"],2,"A very important button should say exactly what will happen."],
+["You have a bank app. Which personality?",["Playful, neon","Formal, muted","Script fonts","Random"],1,"Pick personality from the audience’s expectations, not your taste."]];
+let sc=0,an=0;
+$("qs").innerHTML=Q.map((q,i)=>`<div class="q"><h3>${i+1}. ${q[0]}</h3>${q[1].map((o,j)=>`<button class="opt" data-q="${i}" data-j="${j}">${o}</button>`).join("")}<div class="why" id="w${i}">${q[3]}</div></div>`).join("");
+$("qs").onclick=e=>{const b=e.target.closest(".opt");if(!b||b.parentNode.dataset.d)return;const i=+b.dataset.q,j=+b.dataset.j;if(j===Q[i][2]){b.classList.add("ok");b.parentNode.dataset.d=1;sc++;an++}else{b.classList.add("no");return}
+$("w"+i).style.display="block";if(an==5){$("score").textContent="You finished with "+sc+" / 5. "+(sc==5?"Perfect, with a few retries allowed.":"Nicely done.");toast("Quiz complete ✎");send("/quiz",{score:sc})}};
+</script>
+<script>
+/* ---- backend connection (works without it, too) ---- */
+const uid=(()=>{try{let u=localStorage.getItem("uid");if(!u){u=crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2);localStorage.setItem("uid",u)}return u}catch(e){return"anon-"+Date.now()}})();
+const api=(p,o={})=>fetch("/api"+p,{...o,headers:{"Content-Type":"application/json","X-Learner-Id":uid,...(o.headers||{})}}).then(r=>{if(!r.ok)throw 0;return r.json()});
+const send=(p,b,m="POST")=>api(p,{method:m,body:JSON.stringify(b),headers:{"Idempotency-Key":uid+"-"+Date.now()}}).catch(()=>{});
+const sync=(i,v)=>send("/progress/"+i,{done:v},"PUT");
+api("/progress").then(d=>{const mine=done.filter(i=>!d.done.includes(i));done=[...new Set([...done,...d.done])];mine.forEach(i=>sync(i,true));
+ L.forEach((_,i)=>{const c=document.querySelector('[data-i="'+i+'"]');c.checked=done.includes(i);$("l"+i).classList.toggle("done",c.checked)});save()}).catch(()=>{});
+api("/stats").then(s=>s.lessons.forEach((n,i)=>{if(n)$("l"+i).insertAdjacentHTML("beforeend",'<span class="note" style="font-size:20px;display:block">'+n+' learner'+(n>1?"s":"")+' got this</span>')})).catch(()=>{});
+if(window.EventSource){const es=new EventSource("/api/events?uid="+uid);es.onmessage=e=>{const d=JSON.parse(e.data);if(d.by!==uid)toast(d.msg)};es.onerror=()=>es.close()}
+$("mkplan").onclick=async()=>{const o=$("planout");o.textContent="Starting…";
+ try{const {jobId}=await api("/study-plan",{method:"POST",body:JSON.stringify({minutes:+$("plmin").value})});
+  const t=setInterval(async()=>{try{const j=await api("/jobs/"+jobId);
+   if(j.status!=="done"){o.textContent="Working… "+j.progress+"%";return}
+   clearInterval(t);o.innerHTML=j.result.days.length?j.result.days.map(d=>"<b>Day "+d.day+":</b> "+d.lessons.join(", ")).join("<br>"):"You’ve learned everything. Go build something!"}
+   catch(e){clearInterval(t);o.textContent="Lost the job. Try again."}},600)}
+ catch(e){o.textContent="Start the server (npm start) to use this."}};
+</script>
+</body>
+</html>

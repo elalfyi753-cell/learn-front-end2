@@ -1,0 +1,10 @@
+{
+  "name": "ui-notebook",
+  "version": "1.0.0",
+  "description": "The UI Design Notebook: learning site with a small Node backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  }
+}
